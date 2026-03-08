@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>8 Mart Kadınlar Günü</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+h1{
+font-size:40px;
+animation:fade 2s ease-in-out infinite alternate;
+}
+
+@keyframes fade{
+from{opacity:0.6}
+to{opacity:1}
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:24px;
+animation:fly 6s linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh) scale(1.5);
+opacity:0;
+}
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+font-size:16px;
+cursor:pointer;
+background:white;
+color:#ff4d6d;
+}
+</style>
+
+</head>
+
+<body>
+
+<div>
+<h1>🌸 8 Mart Kadınlar Günü Kutlu Olsun SELİNİM 🌸</h1>
+<p id="mesaj"></p>
+<button onclick="mesajGoster()">Mesaj Göster</button>
+</div>
+
+<script>
+
+let mesajlar=[
+"Dünyayı güzelleştiren tüm kadınlara teşekkürler.",
+"Güçlü kadınlar güçlü yarınlar demektir.",
+"Hayatımıza ilham olan tüm kadınların günü kutlu olsun.",
+"Kadınlar sevginin, emeğin ve gücün simgesidir."
+]
+
+function mesajGoster(){
+let random=mesajlar[Math.floor(Math.random()*mesajlar.length)]
+document.getElementById("mesaj").innerText=random
+}
+
+function kalpOlustur(){
+let kalp=document.createElement("div")
+kalp.classList.add("heart")
+kalp.innerHTML="❤️"
+kalp.style.left=Math.random()*100+"vw"
+kalp.style.animationDuration=(Math.random()*3+3)+"s"
+
+document.body.appendChild(kalp)
+
+setTimeout(()=>{
+kalp.remove()
+},6000)
+}
+
+setInterval(kalpOlustur,300)
+
+</script>
+
+</body>
+</html>
